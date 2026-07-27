@@ -1,0 +1,26 @@
+import Link from "next/link";
+import { Wordmark } from "@/components/brand/Wordmark";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
+
+export function LandingHeader() {
+  return (
+    <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
+      <Wordmark size="md" />
+      <nav className="flex items-center gap-2">
+        <ThemeToggle />
+        <Link
+          href="/login"
+          className="hidden rounded-lg px-3 py-2 text-sm font-medium text-ink-700 hover:bg-ink-100 sm:inline-block dark:text-ink-200 dark:hover:bg-ink-800"
+        >
+          Sign in
+        </Link>
+        <Link
+          href="/register"
+          className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white shadow-soft transition-all hover:bg-brand-700 hover:shadow-lifted dark:bg-brand-500 dark:hover:bg-brand-400"
+        >
+          Get started
+        </Link>
+      </nav>
+    </header>
+  );
+}
