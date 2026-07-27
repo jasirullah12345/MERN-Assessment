@@ -104,11 +104,21 @@ body {
   font-feature-settings: "cv11", "ss01";
 }
 
-/* Focus ring — accessible everywhere without effort */
-:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+/* Focus ring for elements that don't manage their own focus visual.
+ * Form controls (input/textarea/select) get focus indication from their
+ * wrapper's :focus-within styling — including them here would double-ring
+ * the field on top of the wrapper's border + ring. */
+:where(a, button, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--ring-brand);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* Belt-and-braces: make sure form controls never inherit a focus outline
+ * from user-agent or future rules — the wrapper's ring is the source of truth. */
+:where(input, textarea, select):focus,
+:where(input, textarea, select):focus-visible {
+  outline: none;
 }
 
 ::selection {
