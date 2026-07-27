@@ -52,11 +52,15 @@ export function PasswordStrength({
   onScoreChange?: (score: number) => void;
   minScore?: number;
 }) {
-  const [result, setResult] = useState<Result | null>(null);
+  const [computed, setComputed] = useState<Result | null>(null);
+
+  // Result shown to the user: whatever we last computed, but ONLY if we still
+  // have a password. Deriving in render (instead of setState-in-effect) avoids
+  // the cascading-render pattern React 19 warns about.
+  const result: Result | null = password ? computed : null;
 
   useEffect(() => {
     if (!password) {
-      setResult(null);
       onScoreChange?.(-1);
       return;
     }
@@ -69,7 +73,7 @@ export function PasswordStrength({
         r.feedback.warning ||
         r.feedback.suggestions[0] ||
         (r.score >= 3 ? "Nice." : "Keep going.");
-      setResult({ score: r.score, feedback });
+      setComputed({ score: r.score, feedback });
       onScoreChange?.(r.score);
     })();
     return () => {
