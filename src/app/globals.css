@@ -119,3 +119,15 @@ body {
   background: var(--color-brand-700);
   color: var(--color-brand-50);
 }
+
+/* Respect users who ask the OS for less motion. Framer Motion already
+ * respects this via its own hook; this catches every CSS transition and
+ * animation elsewhere in the app. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

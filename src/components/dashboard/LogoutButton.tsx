@@ -30,6 +30,7 @@ export function LogoutButton({ className }: { className?: string }) {
       type="button"
       onClick={onClick}
       disabled={pending}
+      aria-label="Sign out"
       className={cn(
         "inline-flex h-9 items-center gap-2 rounded-lg border border-ink-200 bg-white px-3 text-sm font-medium text-ink-700 transition-colors",
         "hover:bg-ink-50 hover:text-ink-900",
@@ -38,7 +39,7 @@ export function LogoutButton({ className }: { className?: string }) {
         className,
       )}
     >
-      <LogOut className="h-4 w-4" />
+      <LogOut className="h-4 w-4" aria-hidden />
       <span className="hidden sm:inline">Sign out</span>
     </button>
   );

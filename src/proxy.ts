@@ -9,17 +9,15 @@ const PUBLIC_API_PATHS = new Set<string>([
 
 const SESSION_COOKIE = process.env.SESSION_COOKIE_NAME ?? "sid";
 
-function applySecurityHeaders(res: NextResponse): NextResponse {
-  res.headers.set("X-Frame-Options", "DENY");
-  res.headers.set("X-Content-Type-Options", "nosniff");
-  res.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-  res.headers.set(
-    "Permissions-Policy",
-    "camera=(), microphone=(), geolocation=(), interest-cohort=()",
-  );
-  return res;
-}
-
+/**
+ * Edge-level auth gate. Only checks cookie *presence* — the session's
+ * actual validity is verified inside route handlers and RSC via
+ * requireUser() (which reaches Postgres, not available at the edge).
+ *
+ * Security headers are set globally in next.config.ts, not here — the
+ * matcher below only covers /dashboard and /api, and landing/auth pages
+ * would otherwise ship without them.
+ */
 export function proxy(req: NextRequest): NextResponse {
   const { pathname } = req.nextUrl;
 
@@ -27,27 +25,26 @@ export function proxy(req: NextRequest): NextResponse {
   const isApi = pathname.startsWith("/api/");
   const isProtectedApi = isApi && !PUBLIC_API_PATHS.has(pathname);
 
-  if (isDashboard || isProtectedApi) {
-    const sid = req.cookies.get(SESSION_COOKIE)?.value;
-    if (!sid) {
-      if (isDashboard) {
-        const url = req.nextUrl.clone();
-        url.pathname = "/login";
-        url.searchParams.set("next", pathname);
-        return applySecurityHeaders(NextResponse.redirect(url));
-      }
-      return applySecurityHeaders(
-        NextResponse.json(
-          {
-            error: { code: "UNAUTHORIZED", message: "Not authenticated" },
-          },
-          { status: 401 },
-        ),
-      );
-    }
+  if (!isDashboard && !isProtectedApi) {
+    return NextResponse.next();
   }
 
-  return applySecurityHeaders(NextResponse.next());
+  const sid = req.cookies.get(SESSION_COOKIE)?.value;
+  if (sid) {
+    return NextResponse.next();
+  }
+
+  if (isDashboard) {
+    const url = req.nextUrl.clone();
+    url.pathname = "/login";
+    url.searchParams.set("next", pathname);
+    return NextResponse.redirect(url);
+  }
+
+  return NextResponse.json(
+    { error: { code: "UNAUTHORIZED", message: "Not authenticated" } },
+    { status: 401 },
+  );
 }
 
 export const config = {
