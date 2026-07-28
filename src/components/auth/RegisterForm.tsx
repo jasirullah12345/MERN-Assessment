@@ -105,20 +105,19 @@ export function RegisterForm({
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       <div>
-        <h1 className="font-display text-3xl leading-tight font-medium tracking-tight text-ink-900 dark:text-ink-50">
+        <h1 className="font-display text-ink-900 dark:text-ink-50 text-3xl leading-tight font-medium tracking-tight">
           Create your account
         </h1>
-        <p className="mt-1.5 text-sm text-ink-500 dark:text-ink-400">
+        <p className="text-ink-500 dark:text-ink-400 mt-1.5 text-sm">
           Join Loop, get your referral link, and start earning.
         </p>
       </div>
 
       {initialReferralCode && (
-        <div className="flex items-start gap-3 rounded-lg border border-brand-200 bg-brand-50 px-3 py-2.5 text-sm text-brand-900 dark:border-brand-800 dark:bg-brand-950/50 dark:text-brand-100">
+        <div className="border-brand-200 bg-brand-50 text-brand-900 dark:border-brand-800 dark:bg-brand-950/50 dark:text-brand-100 flex items-start gap-3 rounded-lg border px-3 py-2.5 text-sm">
           <Gift className="mt-0.5 h-4 w-4 shrink-0" />
           <div>
-            You were invited to Loop. Your inviter gets 10 points when you
-            join.
+            You were invited to Loop. Your inviter gets 10 points when you join.
           </div>
         </div>
       )}
@@ -126,7 +125,7 @@ export function RegisterForm({
       {topError && (
         <div
           role="alert"
-          className="rounded-lg border border-danger-200 bg-danger-50 px-3 py-2 text-sm text-danger-800 dark:border-danger-500/40 dark:bg-danger-500/10 dark:text-danger-200"
+          className="border-danger-200 bg-danger-50 text-danger-800 dark:border-danger-500/40 dark:bg-danger-500/10 dark:text-danger-200 rounded-lg border px-3 py-2 text-sm"
         >
           {topError}
         </div>
@@ -145,7 +144,7 @@ export function RegisterForm({
           placeholder="Alex Rivera"
         />
         {fieldErrors.name && (
-          <p className="mt-1 text-xs text-danger-600">{fieldErrors.name}</p>
+          <p className="text-danger-600 mt-1 text-xs">{fieldErrors.name}</p>
         )}
       </div>
 
@@ -163,7 +162,7 @@ export function RegisterForm({
           placeholder="you@example.com"
         />
         {fieldErrors.email && (
-          <p className="mt-1 text-xs text-danger-600">{fieldErrors.email}</p>
+          <p className="text-danger-600 mt-1 text-xs">{fieldErrors.email}</p>
         )}
       </div>
 
@@ -190,7 +189,7 @@ export function RegisterForm({
           onScoreChange={setPasswordScore}
         />
         {fieldErrors.password && (
-          <p className="mt-1 text-xs text-danger-600">{fieldErrors.password}</p>
+          <p className="text-danger-600 mt-1 text-xs">{fieldErrors.password}</p>
         )}
       </div>
 
@@ -208,7 +207,7 @@ export function RegisterForm({
           placeholder="From a friend?"
         />
         {fieldErrors.referralCode && (
-          <p className="mt-1 text-xs text-danger-600">
+          <p className="text-danger-600 mt-1 text-xs">
             {fieldErrors.referralCode}
           </p>
         )}
@@ -224,11 +223,11 @@ export function RegisterForm({
         Create account
       </Button>
 
-      <p className="text-center text-sm text-ink-500 dark:text-ink-400">
+      <p className="text-ink-500 dark:text-ink-400 text-center text-sm">
         Already have an account?{" "}
         <Link
           href="/login"
-          className="font-medium text-brand-600 hover:underline dark:text-brand-400"
+          className="text-brand-600 dark:text-brand-400 font-medium hover:underline"
         >
           Sign in
         </Link>

@@ -1,9 +1,6 @@
 import { cookies } from "next/headers";
 import { env } from "@/server/env";
-import {
-  clearSessionCookie,
-  destroySession,
-} from "@/server/auth/session";
+import { clearSessionCookie, destroySession } from "@/server/auth/session";
 import { ok, fail } from "@/server/http/responses";
 
 export const runtime = "nodejs";

@@ -1,7 +1,7 @@
 import "dotenv/config";
-import { prisma } from "../src/server/db/prisma";
-import { registerWithReferral } from "../src/server/referral/service";
-import { buildReferralLink } from "../src/lib/url";
+import { prisma } from "@/server/db/prisma";
+import { registerWithReferral } from "@/server/referral/service";
+import { buildReferralLink } from "@/lib/url";
 
 const DEMO_EMAILS = [
   "demo@example.com",
@@ -55,12 +55,8 @@ async function main() {
   console.log(
     `   demo    ${demo.email.padEnd(22)} points=${demoAfter.points}  code=${demo.referralCode}`,
   );
-  console.log(
-    `   alice   ${alice.email.padEnd(22)} referred by demo`,
-  );
-  console.log(
-    `   bob     ${bob.email.padEnd(22)} referred by demo`,
-  );
+  console.log(`   alice   ${alice.email.padEnd(22)} referred by demo`);
+  console.log(`   bob     ${bob.email.padEnd(22)} referred by demo`);
 
   console.log("\n🔑  Sign in as:");
   console.log(`   email:    demo@example.com`);

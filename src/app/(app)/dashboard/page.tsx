@@ -45,13 +45,13 @@ export default async function DashboardPage() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-8 md:py-12">
       <div className="flex flex-col gap-1">
-        <div className="text-sm text-ink-500 dark:text-ink-400">
+        <div className="text-ink-500 dark:text-ink-400 text-sm">
           Welcome back,{" "}
-          <span className="font-medium text-ink-800 dark:text-ink-100">
+          <span className="text-ink-800 dark:text-ink-100 font-medium">
             {user.name ?? user.email}
           </span>
         </div>
-        <h1 className="font-display text-3xl font-medium tracking-tight text-ink-900 md:text-4xl dark:text-ink-50">
+        <h1 className="font-display text-ink-900 dark:text-ink-50 text-3xl font-medium tracking-tight md:text-4xl">
           Your Loop
         </h1>
       </div>

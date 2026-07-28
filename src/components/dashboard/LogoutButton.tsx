@@ -32,7 +32,7 @@ export function LogoutButton({ className }: { className?: string }) {
       disabled={pending}
       aria-label="Sign out"
       className={cn(
-        "inline-flex h-9 items-center gap-2 rounded-lg border border-ink-200 bg-white px-3 text-sm font-medium text-ink-700 transition-colors",
+        "border-ink-200 text-ink-700 inline-flex h-9 items-center gap-2 rounded-lg border bg-white px-3 text-sm font-medium transition-colors",
         "hover:bg-ink-50 hover:text-ink-900",
         "disabled:opacity-60",
         "dark:border-ink-800 dark:bg-ink-900 dark:text-ink-200 dark:hover:bg-ink-800 dark:hover:text-ink-50",

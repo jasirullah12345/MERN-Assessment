@@ -22,10 +22,10 @@ export function FeatureGrid() {
   return (
     <section className="mx-auto w-full max-w-6xl px-6 py-24">
       <div className="mb-12 max-w-2xl">
-        <div className="text-xs font-medium tracking-wide text-brand-600 uppercase dark:text-brand-400">
+        <div className="text-brand-600 dark:text-brand-400 text-xs font-medium tracking-wide uppercase">
           How it works
         </div>
-        <h2 className="mt-2 font-display text-3xl leading-tight font-medium tracking-tight text-ink-900 md:text-4xl dark:text-ink-50">
+        <h2 className="font-display text-ink-900 dark:text-ink-50 mt-2 text-3xl leading-tight font-medium tracking-tight md:text-4xl">
           Small enough to explain in three points.
         </h2>
       </div>
@@ -34,15 +34,15 @@ export function FeatureGrid() {
         {FEATURES.map(({ icon: Icon, title, body }) => (
           <article
             key={title}
-            className="group relative overflow-hidden rounded-2xl border border-ink-200 bg-white p-7 shadow-soft transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-lifted dark:border-ink-800 dark:bg-ink-900 dark:hover:border-brand-700"
+            className="group border-ink-200 shadow-soft hover:border-brand-300 hover:shadow-lifted dark:border-ink-800 dark:bg-ink-900 dark:hover:border-brand-700 relative overflow-hidden rounded-2xl border bg-white p-7 transition-all hover:-translate-y-1"
           >
-            <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+            <div className="bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl">
               <Icon className="h-5 w-5" strokeWidth={2} />
             </div>
-            <h3 className="mb-2 font-display text-lg font-medium tracking-tight text-ink-900 dark:text-ink-50">
+            <h3 className="font-display text-ink-900 dark:text-ink-50 mb-2 text-lg font-medium tracking-tight">
               {title}
             </h3>
-            <p className="text-sm leading-relaxed text-ink-600 dark:text-ink-400">
+            <p className="text-ink-600 dark:text-ink-400 text-sm leading-relaxed">
               {body}
             </p>
           </article>

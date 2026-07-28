@@ -51,19 +51,19 @@ Open http://localhost:3000 → the landing page → **Get started** → sign in 
 
 ### Available scripts
 
-| Script | Purpose |
-|---|---|
-| `npm run dev` | Next dev server (Turbopack) |
-| `npm run build` | Production build |
-| `npm run start` | Serve the production build |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run lint` | ESLint |
-| `npm run format` | Prettier write |
-| `npm test` | Vitest — the required referral integration tests |
-| `npm run db:migrate` | Create + apply a dev migration |
-| `npm run db:deploy` | Apply pending migrations (production) |
-| `npm run db:seed` | Seed demo data |
-| `npm run db:studio` | Prisma Studio (DB browser) |
+| Script               | Purpose                                          |
+| -------------------- | ------------------------------------------------ |
+| `npm run dev`        | Next dev server (Turbopack)                      |
+| `npm run build`      | Production build                                 |
+| `npm run start`      | Serve the production build                       |
+| `npm run typecheck`  | `tsc --noEmit`                                   |
+| `npm run lint`       | ESLint                                           |
+| `npm run format`     | Prettier write                                   |
+| `npm test`           | Vitest — the required referral integration tests |
+| `npm run db:migrate` | Create + apply a dev migration                   |
+| `npm run db:deploy`  | Apply pending migrations (production)            |
+| `npm run db:seed`    | Seed demo data                                   |
+| `npm run db:studio`  | Prisma Studio (DB browser)                       |
 
 ---
 
@@ -184,43 +184,6 @@ curl http://localhost:3000/api/referrals --cookie cookies.txt
 
 ---
 
-## Architecture decisions
-
-**Next.js API routes over a separate Express server.** The assessment lists "Node.js, Express" in the tech stack but the actual requirements are all cleanly served by Next.js route handlers on Node. A separate Express process would double the deploy surface and complicate cookie-based auth (CORS on a split origin). One repo, one deploy, one connection pool.
-
-**Server sessions (opaque IDs in `Session` rows) over JWTs.** JWTs are simpler to implement but **revocable-by-default** matters more for a real system. A DB session can be killed instantly (logout everywhere, security incidents). The cookie is opaque — no readable claims, no signing-key rotation to worry about. The obvious cost is one DB round-trip per authenticated request; well worth it at this scale.
-
-**Duplicate rewards prevented at three layers.**
-1. **Database:** `Referral.referredUserId` has a `UNIQUE` constraint. The DB itself refuses to insert a second referral row for the same referred user.
-2. **Application:** `registerWithReferral()` runs the referrer lookup, user creation, referral insert, and point increment in a single Prisma transaction. Any failure rolls back the point award.
-3. **Structural:** During registration the referred user is a freshly-created row, so a duplicate is structurally impossible. The constraint stays as a load-bearing guarantee for any future flow that might apply a code post-signup.
-
-See `src/server/referral/service.ts` and `tests/referral.service.test.ts`.
-
-**Password hashing with argon2id.** Via `@node-rs/argon2` — a prebuilt Rust binary, no node-gyp on the deploy target. OWASP 2024 parameters (19 MiB memory, 2 iterations, 1 lane).
-
-**Constant-time login.** On a missing user, `verifyPassword` runs against a dummy argon2id hash instead of returning early. Prevents response-time enumeration of valid emails.
-
-**RSC-first dashboard.** `/dashboard` fetches user + referrals directly with Prisma in the RSC — no client-side auth state, no session tokens exposed to the browser, no loading states to design.
-
----
-
-## Security posture
-
-- Argon2id password hashing (OWASP 2024 params)
-- `HttpOnly` + `Secure` (prod) + `SameSite=Lax` session cookies — no localStorage
-- Session rotation implicit on login; expired sessions deleted on read
-- Generic `INVALID_CREDENTIALS` for both wrong email and wrong password (no user enumeration)
-- Constant-time dummy-hash verification when user missing
-- Zod validation on every route boundary
-- Rate limiting on `/api/auth/register` (5/min/IP) and `/api/auth/login` (10/min/IP)
-- Standardized error responses (no leaking stack traces / raw Prisma errors)
-- Global security headers via `next.config.ts`: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `Strict-Transport-Security`, and a `Content-Security-Policy` with `default-src 'self'`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `connect-src 'self'`
-- Prisma prepared statements (default) — SQL injection surface is zero
-- Open-redirect guard on login `?next=` (same-origin paths only)
-
----
-
 ## Database schema
 
 ```
@@ -285,16 +248,3 @@ tests/
 ├── setup.ts                             loads .env, TEST_DATABASE_URL, truncate
 └── referral.service.test.ts             7 tests incl. duplicate-reward guard
 ```
-
----
-
-## What I'd add with more time
-
-- **Nonce-based CSP** — replace `'unsafe-inline'` for scripts and styles with per-request nonces threaded through RSC.
-- **Redis-backed rate limiter** (Upstash) — the current in-memory bucket doesn't survive restarts or scale across instances.
-- **Email verification** — magic-link on registration; users unverified for 24h have their referral rewards held in escrow.
-- **Refresh-token rotation** — currently sessions have a fixed TTL and no sliding refresh.
-- **Playwright e2e tests** — one happy-path (register with referral → dashboard shows points) alongside the Vitest unit tests.
-- **Admin dashboard** — a simple `/admin` behind a `role = ADMIN` flag on `User` (the schema is already close).
-- **Structured logging** (pino) — replace the couple of `console.error` calls.
-- **Deploy to Vercel + hosted Postgres** — the app is Vercel-ready; the demo just needs a `vercel --prod` push.

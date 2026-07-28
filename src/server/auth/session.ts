@@ -53,9 +53,7 @@ export async function getSessionFromCookie(): Promise<SessionWithUser | null> {
   if (!session) return null;
 
   if (session.expiresAt.getTime() <= Date.now()) {
-    await prisma.session
-      .delete({ where: { id: sid } })
-      .catch(() => undefined);
+    await prisma.session.delete({ where: { id: sid } }).catch(() => undefined);
     return null;
   }
 

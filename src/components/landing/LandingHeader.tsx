@@ -10,13 +10,13 @@ export function LandingHeader() {
         <ThemeToggle />
         <Link
           href="/login"
-          className="hidden rounded-lg px-3 py-2 text-sm font-medium text-ink-700 hover:bg-ink-100 sm:inline-block dark:text-ink-200 dark:hover:bg-ink-800"
+          className="text-ink-700 hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-ink-800 hidden rounded-lg px-3 py-2 text-sm font-medium sm:inline-block"
         >
           Sign in
         </Link>
         <Link
           href="/register"
-          className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white shadow-soft transition-all hover:bg-brand-700 hover:shadow-lifted dark:bg-brand-500 dark:hover:bg-brand-400"
+          className="bg-brand-600 shadow-soft hover:bg-brand-700 hover:shadow-lifted dark:bg-brand-500 dark:hover:bg-brand-400 rounded-lg px-4 py-2 text-sm font-medium text-white transition-all"
         >
           Get started
         </Link>

@@ -29,7 +29,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={label}
       className={cn(
         "relative inline-flex h-9 w-9 items-center justify-center rounded-lg",
-        "border border-ink-200 bg-white text-ink-700 transition-colors",
+        "border-ink-200 text-ink-700 border bg-white transition-colors",
         "hover:bg-ink-50 hover:text-ink-900",
         "dark:border-ink-800 dark:bg-ink-900 dark:text-ink-200 dark:hover:bg-ink-800 dark:hover:text-ink-50",
         className,
@@ -40,8 +40,8 @@ export function ThemeToggle({ className }: { className?: string }) {
         className={cn(
           "h-4 w-4 transition-all duration-300",
           isDark
-            ? "rotate-90 scale-0 opacity-0"
-            : "rotate-0 scale-100 opacity-100",
+            ? "scale-0 rotate-90 opacity-0"
+            : "scale-100 rotate-0 opacity-100",
         )}
       />
       <Moon
@@ -49,8 +49,8 @@ export function ThemeToggle({ className }: { className?: string }) {
         className={cn(
           "absolute h-4 w-4 transition-all duration-300",
           isDark
-            ? "rotate-0 scale-100 opacity-100"
-            : "-rotate-90 scale-0 opacity-0",
+            ? "scale-100 rotate-0 opacity-100"
+            : "scale-0 -rotate-90 opacity-0",
         )}
       />
     </button>

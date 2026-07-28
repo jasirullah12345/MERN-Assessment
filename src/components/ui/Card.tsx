@@ -8,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-ink-200 bg-white shadow-soft",
+        "border-ink-200 shadow-soft rounded-2xl border bg-white",
         "dark:border-ink-800 dark:bg-ink-900",
         className,
       )}
@@ -31,7 +31,7 @@ export function CardTitle({
   return (
     <h3
       className={cn(
-        "font-display text-xl font-medium tracking-tight text-ink-900 dark:text-ink-50",
+        "font-display text-ink-900 dark:text-ink-50 text-xl font-medium tracking-tight",
         className,
       )}
       {...rest}
@@ -45,7 +45,7 @@ export function CardDescription({
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn("mt-1 text-sm text-ink-500 dark:text-ink-400", className)}
+      className={cn("text-ink-500 dark:text-ink-400 mt-1 text-sm", className)}
       {...rest}
     />
   );
@@ -65,7 +65,7 @@ export function CardFooter({
   return (
     <div
       className={cn(
-        "flex items-center justify-between border-t border-ink-100 px-6 py-4 dark:border-ink-800",
+        "border-ink-100 dark:border-ink-800 flex items-center justify-between border-t px-6 py-4",
         className,
       )}
       {...rest}

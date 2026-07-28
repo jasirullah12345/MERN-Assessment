@@ -24,7 +24,11 @@ export function rateLimit(key: string, opts: RateLimitOpts): void {
 
   if (bucket.tokens < 1) {
     buckets.set(key, bucket);
-    throw new AppError("RATE_LIMITED", "Too many requests. Try again soon.", 429);
+    throw new AppError(
+      "RATE_LIMITED",
+      "Too many requests. Try again soon.",
+      429,
+    );
   }
 
   bucket.tokens -= 1;

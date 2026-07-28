@@ -14,20 +14,21 @@ export default async function AuthLayout({
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
       {/* Left — brand panel */}
-      <aside className="relative hidden overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 lg:block">
+      <aside className="from-brand-700 via-brand-600 to-brand-500 relative hidden overflow-hidden bg-gradient-to-br lg:block">
         <div
           aria-hidden
           className="pointer-events-none absolute -top-32 -left-32 h-[500px] w-[500px] rounded-full bg-white/10 blur-3xl"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-40 -bottom-40 h-[500px] w-[500px] rounded-full bg-brand-300/30 blur-3xl"
+          className="bg-brand-300/30 pointer-events-none absolute -right-40 -bottom-40 h-[500px] w-[500px] rounded-full blur-3xl"
         />
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
           <Wordmark className="text-white [&_span]:text-white" />
           <div>
-            <p className="max-w-md font-display text-4xl leading-tight font-medium tracking-tight">
-              &ldquo;Every good product starts with someone telling a friend.&rdquo;
+            <p className="font-display max-w-md text-4xl leading-tight font-medium tracking-tight">
+              &ldquo;Every good product starts with someone telling a
+              friend.&rdquo;
             </p>
             <p className="mt-6 text-sm text-white/70">
               Loop turns those tellings into something you can track — and get

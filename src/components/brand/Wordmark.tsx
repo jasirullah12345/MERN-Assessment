@@ -23,14 +23,14 @@ export function Wordmark({
     <Link
       href={href}
       className={cn(
-        "group inline-flex items-center gap-2 font-display font-medium tracking-tight",
+        "group font-display inline-flex items-center gap-2 font-medium tracking-tight",
         "text-[color:var(--text-primary)]",
         className,
       )}
     >
       <Logo
         size={s.logo}
-        className="text-brand-600 transition-transform duration-300 group-hover:rotate-12 dark:text-brand-400"
+        className="text-brand-600 dark:text-brand-400 transition-transform duration-300 group-hover:rotate-12"
       />
       <span className={cn("leading-none", s.text)}>loop</span>
     </Link>

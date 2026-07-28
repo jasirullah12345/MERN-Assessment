@@ -117,7 +117,9 @@ export function PasswordStrength({
             {LABELS[shownScore]}
             {!meets && ` — need at least "${LABELS[minScore] ?? "Fair"}"`}
           </span>
-          <span className="text-ink-500 dark:text-ink-400">{result.feedback}</span>
+          <span className="text-ink-500 dark:text-ink-400">
+            {result.feedback}
+          </span>
         </div>
       )}
     </div>

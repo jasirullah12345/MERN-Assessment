@@ -40,7 +40,7 @@ export function ReferralList({ items }: { items: ReferralItem[] }) {
 
 function List({ items }: { items: ReferralItem[] }) {
   return (
-    <ul className="-mx-2 divide-y divide-ink-100 dark:divide-ink-800">
+    <ul className="divide-ink-100 dark:divide-ink-800 -mx-2 divide-y">
       {items.map((item, idx) => (
         <motion.li
           key={item.id}
@@ -51,16 +51,16 @@ function List({ items }: { items: ReferralItem[] }) {
         >
           <Avatar name={item.user.name} email={item.user.email} />
           <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-medium text-ink-900 dark:text-ink-50">
+            <div className="text-ink-900 dark:text-ink-50 truncate text-sm font-medium">
               {item.user.name ?? item.user.email}
             </div>
             {item.user.name && (
-              <div className="truncate text-xs text-ink-500 dark:text-ink-400">
+              <div className="text-ink-500 dark:text-ink-400 truncate text-xs">
                 {item.user.email}
               </div>
             )}
           </div>
-          <div className="hidden shrink-0 text-xs text-ink-500 sm:block dark:text-ink-400">
+          <div className="text-ink-500 dark:text-ink-400 hidden shrink-0 text-xs sm:block">
             {formatDate(item.createdAt)}
           </div>
           <div className="shrink-0 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-medium text-emerald-800 tabular-nums dark:bg-emerald-500/15 dark:text-emerald-300">
@@ -75,7 +75,7 @@ function List({ items }: { items: ReferralItem[] }) {
 function Avatar({ name, email }: { name: string | null; email: string }) {
   const initial = (name ?? email).charAt(0).toUpperCase();
   return (
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-sm font-medium text-white">
+    <div className="from-brand-500 to-brand-700 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-sm font-medium text-white">
       {initial}
     </div>
   );
@@ -85,15 +85,15 @@ function EmptyState() {
   return (
     <div className="flex flex-col items-center justify-center py-10 text-center">
       <div className="relative mb-4">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-950">
-          <Users className="h-6 w-6 text-ink-400" />
+        <div className="border-ink-200 dark:border-ink-800 dark:bg-ink-950 flex h-14 w-14 items-center justify-center rounded-2xl border bg-white">
+          <Users className="text-ink-400 h-6 w-6" />
         </div>
-        <Sparkles className="absolute -top-1 -right-1 h-4 w-4 text-brand-500" />
+        <Sparkles className="text-brand-500 absolute -top-1 -right-1 h-4 w-4" />
       </div>
-      <div className="text-base font-medium text-ink-900 dark:text-ink-50">
+      <div className="text-ink-900 dark:text-ink-50 text-base font-medium">
         No referrals yet
       </div>
-      <p className="mt-1 max-w-xs text-sm text-ink-500 dark:text-ink-400">
+      <p className="text-ink-500 dark:text-ink-400 mt-1 max-w-xs text-sm">
         Share your link above to start earning. Every new sign-up drops points
         into your account.
       </p>

@@ -1,9 +1,6 @@
 import type { NextRequest } from "next/server";
 import { prisma } from "@/server/db/prisma";
-import {
-  getDummyHash,
-  verifyPassword,
-} from "@/server/auth/password";
+import { getDummyHash, verifyPassword } from "@/server/auth/password";
 import { createSession, setSessionCookie } from "@/server/auth/session";
 import { AppError } from "@/server/http/errors";
 import { ok, fail } from "@/server/http/responses";

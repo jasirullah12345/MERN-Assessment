@@ -3,7 +3,13 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy, Link2 } from "lucide-react";
-import { Card, CardBody, CardHeader, CardTitle, CardDescription } from "@/components/ui/Card";
+import {
+  Card,
+  CardBody,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { toast } from "@/stores/toast-store";
 import { cn } from "@/lib/cn";
@@ -40,12 +46,12 @@ export function ReferralLinkCard({
         <div className="flex flex-col gap-3 sm:flex-row">
           <div
             className={cn(
-              "flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-ink-200 bg-ink-50 px-3 py-2.5",
+              "border-ink-200 bg-ink-50 flex min-w-0 flex-1 items-center gap-2 rounded-lg border px-3 py-2.5",
               "dark:border-ink-800 dark:bg-ink-950",
             )}
           >
-            <Link2 className="h-4 w-4 shrink-0 text-ink-400" />
-            <span className="truncate font-mono text-sm text-ink-800 dark:text-ink-100">
+            <Link2 className="text-ink-400 h-4 w-4 shrink-0" />
+            <span className="text-ink-800 dark:text-ink-100 truncate font-mono text-sm">
               {referralLink}
             </span>
           </div>
@@ -81,9 +87,9 @@ export function ReferralLinkCard({
             {copied ? "Copied" : "Copy link"}
           </Button>
         </div>
-        <div className="mt-4 flex items-center gap-2 text-xs text-ink-500 dark:text-ink-400">
+        <div className="text-ink-500 dark:text-ink-400 mt-4 flex items-center gap-2 text-xs">
           <span>Your code:</span>
-          <span className="rounded-md bg-ink-100 px-2 py-0.5 font-mono text-ink-800 dark:bg-ink-800 dark:text-ink-100">
+          <span className="bg-ink-100 text-ink-800 dark:bg-ink-800 dark:text-ink-100 rounded-md px-2 py-0.5 font-mono">
             {referralCode}
           </span>
         </div>

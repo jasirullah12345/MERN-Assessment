@@ -30,7 +30,9 @@ export const metadata: Metadata = {
   },
   description:
     "Loop is a referral platform: register, share your link, earn points every time someone joins through you.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+  ),
   openGraph: {
     title: "Loop",
     description:

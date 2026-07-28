@@ -17,14 +17,14 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           "group relative flex h-11 items-center rounded-lg border bg-white transition-colors",
           "dark:bg-ink-900",
           invalid
-            ? "border-danger-500 focus-within:border-danger-500 focus-within:ring-2 focus-within:ring-danger-500/25"
-            : "border-ink-200 focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/25 dark:border-ink-700 dark:focus-within:border-brand-400",
+            ? "border-danger-500 focus-within:border-danger-500 focus-within:ring-danger-500/25 focus-within:ring-2"
+            : "border-ink-200 focus-within:border-brand-500 focus-within:ring-brand-500/25 dark:border-ink-700 dark:focus-within:border-brand-400 focus-within:ring-2",
           disabled && "opacity-60",
           className,
         )}
       >
         {leftAdornment && (
-          <span className="pl-3 text-ink-400" aria-hidden>
+          <span className="text-ink-400 pl-3" aria-hidden>
             {leftAdornment}
           </span>
         )}

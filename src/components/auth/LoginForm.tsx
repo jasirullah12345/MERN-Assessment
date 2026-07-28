@@ -53,10 +53,10 @@ export function LoginForm({ next }: { next?: string }) {
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       <div>
-        <h1 className="font-display text-3xl leading-tight font-medium tracking-tight text-ink-900 dark:text-ink-50">
+        <h1 className="font-display text-ink-900 dark:text-ink-50 text-3xl leading-tight font-medium tracking-tight">
           Welcome back
         </h1>
-        <p className="mt-1.5 text-sm text-ink-500 dark:text-ink-400">
+        <p className="text-ink-500 dark:text-ink-400 mt-1.5 text-sm">
           Sign in to see your points and referrals.
         </p>
       </div>
@@ -64,7 +64,7 @@ export function LoginForm({ next }: { next?: string }) {
       {topError && (
         <div
           role="alert"
-          className="rounded-lg border border-danger-200 bg-danger-50 px-3 py-2 text-sm text-danger-800 dark:border-danger-500/40 dark:bg-danger-500/10 dark:text-danger-200"
+          className="border-danger-200 bg-danger-50 text-danger-800 dark:border-danger-500/40 dark:bg-danger-500/10 dark:text-danger-200 rounded-lg border px-3 py-2 text-sm"
         >
           {topError}
         </div>
@@ -108,11 +108,11 @@ export function LoginForm({ next }: { next?: string }) {
         Sign in
       </Button>
 
-      <p className="text-center text-sm text-ink-500 dark:text-ink-400">
+      <p className="text-ink-500 dark:text-ink-400 text-center text-sm">
         New here?{" "}
         <Link
           href="/register"
-          className="font-medium text-brand-600 hover:underline dark:text-brand-400"
+          className="text-brand-600 dark:text-brand-400 font-medium hover:underline"
         >
           Create an account
         </Link>
